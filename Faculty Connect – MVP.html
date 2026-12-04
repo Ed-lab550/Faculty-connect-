@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faculty Connect – MVP</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--mut:#5b6b85;--acc:#2f5597;--on:#fff;--bd:#dbe3ef;--soft:#e9eff7;--ok:#1f7a4d;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#18223a;--ink:#e8eefc;--mut:#9aabc9;--acc:#7aa4f5;--on:#0b1220;--bd:#2a3756;--soft:#202c4a;--ok:#5cd19a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#18223a;--ink:#e8eefc;--mut:#9aabc9;--acc:#7aa4f5;--on:#0b1220;--bd:#2a3756;--soft:#202c4a;--ok:#5cd19a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--card);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:.6rem}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:800;font-size:.85rem}
+.logo.big{width:64px;height:64px;border-radius:18px;font-size:1.4rem;margin:0 auto}
+main{padding:1rem 1rem 6.5rem}
+h1{font-size:1.5rem;margin:.2rem 0}h2{font-size:1.02rem;margin:0 0 .6rem}h3{font-size:.98rem;margin:0 0 .2rem}
+p{margin:.2rem 0 .5rem}small,.mut{color:var(--mut)}small{font-size:.8rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1rem;margin-bottom:.9rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.item{padding:.7rem 0;border-top:1px solid var(--bd)}.item:first-of-type{border-top:0;padding-top:0}.item:last-child{padding-bottom:0}
+.item p{margin:.1rem 0 .3rem;font-size:.92rem}
+.badge{display:inline-block;background:var(--soft);color:var(--acc);font-weight:700;font-size:.75rem;padding:.2rem .6rem;border-radius:99px}
+.btn{display:block;width:100%;background:var(--acc);color:var(--on);border:0;border-radius:10px;padding:.8rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+.btn.sm{width:auto;padding:.4rem .8rem;font-size:.85rem}
+.link,.ghost{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:.3rem}
+.ghost{font-size:1.3rem}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.7rem}
+input,select,textarea{display:block;width:100%;margin-top:.25rem;font:inherit;font-size:16px;padding:.7rem .8rem;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.err{color:#c0392b;min-height:1.2em;font-size:.85rem;margin:0 0 .5rem}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:.4rem}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:99px;padding:.4rem .9rem;font:inherit;font-size:.88rem;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.cls{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-top:1px solid var(--bd)}.cls:first-of-type{border-top:0}
+.cls time{min-width:4.6rem;font-weight:700;color:var(--acc);font-size:.9rem}.cls div{flex:1}
+.pill{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;background:var(--soft)}
+.rem{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;font-size:.95rem}
+.rem input{width:20px;height:20px;margin:.15rem 0 0;flex:none}
+.rem small{display:block}.rem.done b{text-decoration:line-through;color:var(--mut)}
+.res{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+.tabs button{flex:1;background:none;border:0;padding:.55rem 0 .5rem;font:inherit;font-size:.7rem;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.tabs button span{font-size:1.2rem}.tabs button.on{color:var(--acc);font-weight:700}
+.login{padding:2rem 1rem 3rem;text-align:center}.login .card{text-align:left;margin-top:1.2rem}
+ul,ol{margin:.2rem 0 .4rem;padding-left:1.2rem}li{margin-bottom:.25rem;font-size:.93rem}
+#toast{position:fixed;left:50%;bottom:5.2rem;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY = 'faculty_connect_mvp_v1';
+const seed = {
+  user: null,
+  notices: [
+    { id: 1, title: 'Lecture venue changed to BMS Hall', body: 'The 10:00 AM Biochemistry lecture will now hold in BMS Hall.', by: 'Faculty Admin', role: 'Admin', time: 'Today' },
+    { id: 2, title: 'Faculty seminar holds next week', body: 'All students are invited. Venue: 175 Hall.', by: 'Faculty Admin', role: 'Admin', time: 'Yesterday' },
+    { id: 3, title: 'Physiology quiz on Thursday', body: 'Revise the notes uploaded in the Resources section.', by: 'Physiology Lecturer', role: 'Lecturer', time: '2 days ago' }
+  ],
+  timetable: {
+    Monday: [{ t: '8:00 AM', n: 'Human Anatomy', v: 'BMS Hall' }, { t: '10:00 AM', n: 'Biochemistry', v: '175 Hall' }],
+    Tuesday: [{ t: '9:00 AM', n: 'Physiology', v: 'BMS Hall' }, { t: '12:00 PM', n: 'Medical Biochemistry', v: '175 Hall' }],
+    Wednesday: [{ t: '8:00 AM', n: 'Human Anatomy', v: 'BMS Hall' }, { t: '10:00 AM', n: 'Pathology', v: '175 Hall' }],
+    Thursday: [{ t: '10:00 AM', n: 'Physiology', v: 'BMS Hall' }, { t: '1:00 PM', n: 'Public Health', v: '175 Hall' }],
+    Friday: [{ t: '9:00 AM', n: 'DEP 201 – Product Development & Innovation', v: 'BMS Hall' }, { t: '11:00 AM', n: 'Biochemistry', v: '175 Hall' }]
+  },
+  reminders: [
+    { id: 1, text: 'Anatomy assignment', due: 'Mon, 7 Dec', type: 'Assignment', done: false },
+    { id: 2, text: 'Physiology quiz', due: 'Thu, 10 Dec', type: 'Examination', done: false },
+    { id: 3, text: 'Biochemistry mid-semester test', due: 'Mon, 14 Dec', type: 'Examination', done: false }
+  ],
+  resources: [
+    { id: 1, title: 'Introduction to Human Anatomy – Week 1', course: 'Anatomy', cat: 'Lecture Notes', by: 'Anatomy Lecturer' },
+    { id: 2, title: 'Enzymes – lecture slides', course: 'Biochemistry', cat: 'Lecture Notes', by: 'Biochemistry Lecturer' },
+    { id: 3, title: 'Physiology past questions', course: 'Physiology', cat: 'Past Questions', by: 'Faculty Admin' },
+    { id: 4, title: 'Biochemistry assignment 1', course: 'Biochemistry', cat: 'Assignments', by: 'Biochemistry Lecturer' },
+    { id: 5, title: 'Pathology reading list', course: 'Pathology', cat: 'Study Materials', by: 'Pathology Lecturer' }
+  ],
+  feedback: []
+};
+
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const REAL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const CATS = ['All', 'Lecture Notes', 'Past Questions', 'Assignments', 'Study Materials'];
+const TABS = [['home', '🏠', 'Home'], ['notices', '📢', 'Notices'], ['timetable', '🗓️', 'Timetable'], ['resources', '📚', 'Resources'], ['feedback', '💬', 'Feedback']];
+const TITLES = { home: 'Faculty Connect', notices: 'Announcements', timetable: 'Lecture timetable', resources: 'Academic resources', feedback: 'Feedback & enquiries', about: 'About this MVP' };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const today = () => REAL[new Date().getDay()];
+
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) return Object.assign(structuredClone(seed), JSON.parse(r)); } catch (e) {}
+  return structuredClone(seed);
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+let S = load();
+let view = S.user ? 'home' : 'login';
+let ui = { day: DAYS.includes(today()) ? today() : 'Monday', cat: 'All', q: '' };
+let tt;
+
+function toast(m) {
+  const t = $('#toast'); if (!t) return;
+  t.textContent = m; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- small templates ---------- */
+const noticeItem = n => `<article class="item"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><small>${esc(n.by)} · ${esc(n.role)} · ${esc(n.time)}</small></article>`;
+const classItem = c => `<div class="cls"><time>${esc(c.t)}</time><div><b>${esc(c.n)}</b></div><span class="pill">${esc(c.v)}</span></div>`;
+const remItem = r => `<label class="rem ${r.done ? 'done' : ''}"><input type="checkbox" data-act="toggle" data-id="${r.id}" ${r.done ? 'checked' : ''}><span><b>${esc(r.text)}</b><small>${esc(r.type)} · ${esc(r.due)}</small></span></label>`;
+const resItem = r => `<div class="item res"><div><h3>${esc(r.title)}</h3><small>${esc(r.course)} · ${esc(r.cat)} · ${esc(r.by)}</small></div><button class="btn sm" data-act="open" data-id="${r.id}">Open</button></div>`;
+const empty = m => `<p class="mut">${m}</p>`;
+
+function noticesList() {
+  const q = ui.q.trim().toLowerCase();
+  const l = S.notices.filter(n => !q || (n.title + ' ' + n.body).toLowerCase().includes(q));
+  return `<div class="card">${l.length ? l.map(noticeItem).join('') : empty('No announcements match your search.')}</div>`;
+}
+function resourcesList() {
+  const q = ui.q.trim().toLowerCase();
+  const l = S.resources.filter(r => (ui.cat === 'All' || r.cat === ui.cat) && (!q || (r.title + ' ' + r.course).toLowerCase().includes(q)));
+  return `<div class="card">${l.length ? l.map(resItem).join('') : empty('No resources found.')}</div>`;
+}
+const search = ph => `<input id="q" type="search" placeholder="${ph}" value="${esc(ui.q)}" style="margin:0 0 .8rem">`;
+
+/* ---------- views ---------- */
+function loginView() {
+  return `<div class="login"><div class="logo big">FC</div><h1>Faculty Connect</h1>
+  <p class="mut">Connect · Access · Stay Informed</p>
+  <div class="card"><label>Full name<input id="nm" autocomplete="name" placeholder="e.g. Ada Okafor"></label>
+  <label>Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+  <label>I am a<select id="rl"><option>Student</option><option>Lecturer</option><option>Admin</option></select></label>
+  <p id="err" class="err"></p><button class="btn" data-act="login">Create account / Sign in</button></div>
+  <p class="mut"><small>Demo: your data stays in this browser. Try Admin first to post a notice, then sign in as a Student to see it.</small></p></div>`;
+}
+
+function homeView() {
+  const first = esc(S.user.name.split(' ')[0]);
+  const cl = S.timetable[today()] || [];
+  return `<div style="margin-bottom:.9rem"><span class="mut">Hello,</span><h1>${first} 👋</h1><span class="badge">${esc(S.user.role)}</span></div>
+  <div class="card"><div class="row"><h2>Latest announcements</h2><button class="link" data-act="go" data-v="notices">See all</button></div>${S.notices.slice(0, 2).map(noticeItem).join('')}</div>
+  <div class="card"><div class="row"><h2>Today’s classes</h2><span class="mut">${today()}</span></div>${cl.length ? cl.map(classItem).join('') : empty('No classes today.')}</div>
+  <div class="card"><h2>Upcoming deadlines</h2>${S.reminders.map(remItem).join('')}</div>`;
+}
+
+function noticesView() {
+  const post = S.user.role !== 'Student' ? `<div class="card"><h2>Post an announcement</h2>
+    <label>Title<input id="nt" maxlength="90"></label><label>Message<textarea id="nb" maxlength="400"></textarea></label>
+    <p id="err" class="err"></p><button class="btn" data-act="post">Publish</button></div>` : '';
+  return `${post}${search('Search announcements')}<div id="list">${noticesList()}</div>`;
+}
+
+function timetableView() {
+  return `<div class="chips">${DAYS.map(d => `<button class="chip ${d === ui.day ? 'on' : ''}" data-act="day" data-d="${d}">${d.slice(0, 3)}</button>`).join('')}</div>
+  <div class="card"><div class="row"><h2>${ui.day}</h2><small>Sample timetable</small></div>${S.timetable[ui.day].map(classItem).join('')}</div>`;
+}
+
+function resourcesView() {
+  const add = S.user.role !== 'Student' ? `<div class="card"><h2>Add a resource</h2>
+    <label>Title<input id="rt" maxlength="90"></label><label>Course<input id="rc" maxlength="40"></label>
+    <label>Category<select id="rk">${CATS.slice(1).map(c => `<option>${c}</option>`).join('')}</select></label>
+    <p id="err" class="err"></p><button class="btn" data-act="addres">Add resource</button></div>` : '';
+  return `${add}<div class="chips">${CATS.map(c => `<button class="chip ${c === ui.cat ? 'on' : ''}" data-act="cat" data-c="${c}">${c}</button>`).join('')}</div>
+  ${search('Search resources')}<div id="list">${resourcesList()}</div>`;
+}
+
+function feedbackView() {
+  const admin = S.user.role === 'Admin';
+  const mine = admin ? S.feedback : S.feedback.filter(f => f.email === S.user.email);
+  return `<div class="card"><h2>Send a question, complaint or suggestion</h2>
+    <label>Type<select id="ft"><option>Question</option><option>Complaint</option><option>Suggestion</option></select></label>
+    <label>Message<textarea id="fm" maxlength="500"></textarea></label>
+    <p id="err" class="err"></p><button class="btn" data-act="sendfb">Send feedback</button></div>
+    <div class="card"><h2>${admin ? 'Feedback inbox' : 'Your submissions'}</h2>${mine.length ? mine.map(f => `<div class="item"><h3>${esc(f.type)} <span class="badge">${esc(f.status)}</span></h3><p>${esc(f.msg)}</p><small>${admin ? esc(f.by) + ' · ' : ''}${esc(f.time)}</small></div>`).join('') : empty(admin ? 'No feedback received yet.' : 'You have not sent any feedback yet.')}</div>`;
+}
+
+function aboutView() {
+  return `<div class="card"><h2>Faculty Connect</h2><p>A digital platform that brings announcements, lecture timetables, academic resources, reminders and feedback for the Faculty of Basic Medical Sciences into one organised place.</p></div>
+  <div class="card"><h2>Problem being solved</h2><p>Official information is scattered across messaging groups, social media and verbal announcements, so students miss updates, receive outdated details and have no clear feedback channel.</p></div>
+  <div class="card"><h2>Target users</h2><ul><li><b>Students:</b> read announcements, check timetables, access materials, track deadlines.</li><li><b>Lecturers:</b> share updates and academic resources.</li><li><b>Faculty administrators:</b> publish official information and read feedback.</li></ul></div>
+  <div class="card"><h2>Try the full user journey</h2><ol><li>Sign in as <b>Admin</b> and publish an announcement.</li><li>Sign out, then sign in as a <b>Student</b>.</li><li>See the announcement on Home, check today’s classes and tick off a deadline.</li><li>Send a question on the Feedback screen.</li><li>Sign in as <b>Admin</b> again to read it in the inbox.</li></ol></div>
+  <div class="card"><h2>What works</h2><ul><li>Account creation and role-based screens (demo sign-in)</li><li>Dashboard, announcements with search and posting</li><li>Timetable with venues (BMS Hall, 175 Hall)</li><li>Resources with filters, search and adding</li><li>Deadline reminders and a feedback channel</li></ul>
+  <h2 style="margin-top:.8rem">Not built yet</h2><ul><li>Real login security and a shared online database (data is saved only in this browser)</li><li>Real file uploads and offline access</li><li>Push notifications</li><li>Administrator tools for managing users</li></ul></div>
+  <button class="btn" data-act="signout">Sign out</button>
+  <p style="text-align:center"><button class="link" data-act="reset">Reset demo data</button></p>`;
+}
+
+/* ---------- render ---------- */
+function render() {
+  const app = $('#app');
+  if (view === 'login') { app.innerHTML = loginView() + '<div id="toast" role="status"></div>'; return; }
+  const body = { home: homeView, notices: noticesView, timetable: timetableView, resources: resourcesView, feedback: feedbackView, about: aboutView }[view]();
+  const back = view === 'about' ? `<button class="ghost" data-act="go" data-v="home" aria-label="Back">←</button>` : `<button class="ghost" data-act="go" data-v="about" aria-label="About this app">ⓘ</button>`;
+  app.innerHTML = `<header class="top"><div class="brand"><span class="logo">FC</span><b>${TITLES[view]}</b></div>${back}</header>
+  <main>${body}</main>
+  <nav class="tabs">${TABS.map(([v, i, l]) => `<button class="${v === view ? 'on' : ''}" data-act="go" data-v="${v}"><span>${i}</span>${l}</button>`).join('')}</nav>
+  <div id="toast" role="status"></div>`;
+  window.scrollTo(0, 0);
+}
+const err = m => { const e = $('#err'); if (e) e.textContent = m; };
+const val = id => ($('#' + id).value || '').trim();
+
+/* ---------- actions ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, id = Number(b.dataset.id);
+  if (a === 'go') { view = b.dataset.v; ui.q = ''; ui.cat = 'All'; render(); }
+  else if (a === 'day') { ui.day = b.dataset.d; render(); }
+  else if (a === 'cat') { ui.cat = b.dataset.c; render(); }
+  else if (a === 'toggle') { const r = S.reminders.find(x => x.id === id); r.done = !r.done; save(); render(); }
+  else if (a === 'open') { toast('Sample entry – real file uploads are not in this MVP yet.'); }
+  else if (a === 'login') {
+    const name = val('nm'), email = val('em');
+    if (name.length < 2) return err('Please enter your full name.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return err('Please enter a valid email address.');
+    S.user = { name, email, role: $('#rl').value }; save(); view = 'home'; render(); toast('Welcome, ' + name.split(' ')[0] + '!');
+  }
+  else if (a === 'post') {
+    const title = val('nt'), body = val('nb');
+    if (!title || !body) return err('Please add a title and a message.');
+    S.notices.unshift({ id: Date.now(), title, body, by: S.user.name, role: S.user.role, time: 'Just now' });
+    save(); render(); toast('Announcement published.');
+  }
+  else if (a === 'addres') {
+    const title = val('rt'), course = val('rc');
+    if (!title || !course) return err('Please add a title and a course.');
+    S.resources.unshift({ id: Date.now(), title, course, cat: $('#rk').value, by: S.user.name });
+    save(); render(); toast('Resource added.');
+  }
+  else if (a === 'sendfb') {
+    const msg = val('fm');
+    if (msg.length < 5) return err('Please write a little more detail.');
+    S.feedback.unshift({ id: Date.now(), type: $('#ft').value, msg, by: S.user.name, email: S.user.email, time: 'Just now', status: 'Received' });
+    save(); render(); toast('Feedback sent. Thank you!');
+  }
+  else if (a === 'signout') { S.user = null; save(); view = 'login'; render(); }
+  else if (a === 'reset') { try { localStorage.removeItem(KEY); } catch (x) {} S = structuredClone(seed); view = 'login'; render(); toast('Demo data reset.'); }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  ui.q = e.target.value;
+  const l = $('#list'); if (l) l.innerHTML = view === 'notices' ? noticesList() : resourcesList();
+});
+
+render();
+</script>
+</body>
+</html>
